@@ -77,9 +77,9 @@ Python, FastAPI, Ollama (Llama 3.2, Qwen 2.5, Gemma 3), Groq (optional cloud), M
 | Name | Role |
 |---|---|
 | **Muhammad Suleman** | Team Lead |
-| **Muhammad Awais** | Team Member |
-| **Ayna Khan** | Team Member |
-| **Abu Bakar** | Team Member |
+| **Muhammad Awais** | Front-End UI |
+| **Ayna Khan** | Backend Developer |
+| **Abu Bakar** | Testing |
 
 ## Get started
 
