@@ -4,6 +4,11 @@
 
 Quillgate AI turns public sources and your own documents into a fact-checked, cited briefing, and shows exactly what stayed on your device.
 
+## Hackathon
+
+Built for **Agent Stack 48**, the AI Agents & Tools Hackathon.
+A 48-hour online hackathon, December 11 to 13, 2026.
+
 ## Why this project
 
 AI research tools usually send everything to the cloud. That is a problem for clinics, NGOs, schools and anyone who handles personal or health information. Many of these users cannot share documents with an online service, so they either go without AI help or take a risk with their data.
