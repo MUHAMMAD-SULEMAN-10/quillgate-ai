@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+openai
+httpx
+trafilatura
+argon2-cffi
+pyjwt
+cryptography
+sqlmodel
+slowapi
+python-dotenv
+python-multipart
+mcp<2

@@ -1,0 +1,5 @@
+# Keep secrets and private data out of Cursor's indexing
+.env
+data/
+*.db
+.venv/
