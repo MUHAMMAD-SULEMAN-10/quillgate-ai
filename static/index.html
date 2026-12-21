@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quillgate AI: Privacy-First Research Agent</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Quillgate AI</h1>
+      <p class="muted">Research agents that keep your data on your device unless you say otherwise.</p>
+      <p class="small">Task: turn public sources into a fact-checked briefing, and prove what stayed on your device.</p>
+    </div>
+    <div id="userbox" hidden>
+      <span id="useremail" class="muted"></span>
+      <button id="logout" class="ghost">Log out</button>
+    </div>
+  </header>
+
+  <p id="health" class="banner" hidden></p>
+
+  <!-- Login -->
+  <section id="auth" class="card" hidden>
+    <h2 id="auth-title">Log in</h2>
+    <label>Email <input id="email" type="email" autocomplete="username"></label>
+    <label>Password <input id="password" type="password" autocomplete="current-password"></label>
+    <p class="muted small">New accounts need a password of at least 10 characters. Everything is stored on this computer.</p>
+    <div class="row">
+      <button id="auth-submit">Log in</button>
+      <button id="auth-toggle" class="ghost">Create an account</button>
+    </div>
+    <p id="auth-error" class="error" hidden></p>
+  </section>
+
+  <!-- App -->
+  <main id="app" hidden>
+    <section class="card">
+      <h2>New research</h2>
+      <label>Topic or question
+        <textarea id="topic" rows="4" placeholder="e.g. Latest public guidance on managing seasonal flu"></textarea>
+      </label>
+      <label>Web addresses (one per line, up to 5)
+        <textarea id="urls" rows="3" placeholder="https://..."></textarea>
+      </label>
+      <label>Your documents (.txt or .md, stay on this device)
+        <input id="files" type="file" accept=".txt,.md,text/plain,text/markdown" multiple>
+      </label>
+      <fieldset>
+        <legend>Privacy controls</legend>
+        <label class="check"><input id="offline" type="checkbox"> Offline mode: no internet, no cloud (uses saved pages and your documents)</label>
+        <label class="check"><input id="allow-cloud" type="checkbox"> Allow cloud for public data</label>
+        <label class="check"><input id="opt-in" type="checkbox"> Use cloud quality for sensitive data (redacted copy, only after you approve)</label>
+      </fieldset>
+      <div class="row">
+        <button id="run">Start research</button>
+        <button id="stop" class="ghost" hidden>Stop</button>
+      </div>
+      <p id="error" class="error" hidden></p>
+    </section>
+
+    <section id="live" class="card" hidden>
+      <div id="pipeline" class="pipeline"></div>
+      <div id="route" class="badges"></div>
+      <div id="warnings"></div>
+      <div id="sources"></div>
+      <h2>Tool activity</h2>
+      <ul id="tools" class="tools"></ul>
+      <details id="notes-box"><summary>Working notes (how the Analyst read your sources)</summary><pre id="notes"></pre></details>
+      <h2>Report</h2>
+      <div id="report" class="report" aria-live="polite"></div>
+      <div id="claims"></div>
+      <div id="stats" class="stats" hidden></div>
+    </section>
+
+    <section class="card">
+      <div class="row between">
+        <h2>Saved reports</h2>
+        <button id="delete-all" class="danger">Delete all my data</button>
+      </div>
+      <p class="muted small">Reports are encrypted on this computer. Only you can unlock them.</p>
+      <ul id="history" class="list"></ul>
+    </section>
+  </main>
+
+  <dialog id="approval">
+    <h2>Approve sending to the cloud?</h2>
+    <p>Only this redacted text will leave your device. Your original documents and the removed details stay here.</p>
+    <p class="muted small" id="approval-meta"></p>
+    <pre id="approval-payload"></pre>
+    <div class="row">
+      <button id="approve">Approve and send</button>
+      <button id="deny" class="ghost">Keep it local</button>
+    </div>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>
