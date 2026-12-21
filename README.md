@@ -61,10 +61,6 @@ python -m pytest -q
 
 **No models on your machine?** For UI work, run `python scripts/fake_ollama.py` and set `LOCAL_BASE_URL=http://127.0.0.1:11435/v1`. It returns canned text, not real AI.
 
-## Documentation
-
-- Team onboarding: [TEAM_GUIDE.md](TEAM_GUIDE.md)
-- Original plan and demo script: [docs/BUILD_PACK.md](docs/BUILD_PACK.md)
 
 ## Repository
 
